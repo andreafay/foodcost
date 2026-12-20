@@ -1,0 +1,39 @@
+appId: com.foodcost.app
+productName: Food Cost
+directories:
+  output: dist
+  buildResources: resources
+# better-sqlite3 ships N-API binaries for every platform in prebuilds/, so nothing is
+# compiled: this is what lets a Mac build the Windows installer (and vice versa).
+npmRebuild: false
+files:
+  - out/**
+  - package.json
+  - '!**/*.map'
+  - '!node_modules/better-sqlite3/{build,deps,src}/**'
+  # pdf.js only needs @napi-rs/canvas to draw pages; text extraction works without it.
+  - '!node_modules/@napi-rs/**'
+asarUnpack:
+  - '**/*.node'
+mac:
+  category: public.app-category.business
+  target:
+    - target: dmg
+      arch: [arm64]
+  identity: null
+dmg:
+  artifactName: FoodCost-${version}-${arch}.dmg
+win:
+  artifactName: FoodCost-${version}-win-${arch}.${ext}
+  target:
+    # Portable zip. To also make an .exe installer, add "- target: nsis" (on Apple
+    # Silicon this needs Rosetta: electron-builder's NSIS tool is Intel-only).
+    - target: zip
+      arch: [x64]
+nsis:
+  artifactName: FoodCost-Setup-${version}-${arch}.exe
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  shortcutName: Food Cost

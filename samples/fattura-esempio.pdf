@@ -1,0 +1,44 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 505 >>
+stream
+BT /F1 10 Tf 40 800 Td 14 TL
+(Rossi Alimentari S.r.l.) '
+(Via Roma 1, 20100 Milano - P.IVA 01234567890) '
+(Fattura n. 245 del 12/12/2026) '
+(Codice Descrizione UM Q.ta Prezzo Importo IVA) '
+(A00123 Farina 00 KG 25 0,80 20,00 4%) '
+(B0045 Mozzarella fior di latte 2,500 KG 9,60 24,00 4%) '
+(C0099 Uova fresche cat. A 30PZ 0,32 9,60 10%) '
+(D0010 Latte intero LT 12 1,15 13,80 4%) '
+(E0007 Passata di pomodoro 700g NR 12 1,10 13,20 10%) '
+(Totale imponibile 80,60) '
+(IVA 4,41) '
+(Totale fattura 85,01) '
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000797 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+894
+%%EOF
