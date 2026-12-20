@@ -30,7 +30,7 @@ npm run build:win
 
 `npm run build:mac` writes `dist/FoodCost-<version>-arm64.dmg`. The build is unsigned: on first launch, right-click → Open.
 
-`npm run build:win` writes a portable `dist/FoodCost-<version>-win-x64.zip`: unzip it and run `Food Cost.exe`. It builds on a Mac because nothing native is compiled (better-sqlite3 ships prebuilt binaries for every platform). For an `.exe` installer, add an `nsis` target in `electron-builder.yml`; on Apple Silicon this needs Rosetta. The build is unsigned, so Windows SmartScreen asks for confirmation on first launch: click "Ulteriori informazioni" → "Esegui comunque".
+`npm run build:win` writes `dist/FoodCost-Setup-<version>.exe`, a one-click installer: double-click it and the app installs for the current user (no admin rights), adds Desktop and Start-menu shortcuts and opens. Uninstall it from Windows Settings → Apps; your data is kept. It also writes a portable `dist/FoodCost-<version>-win-x64.zip`. Both build on a Mac because nothing native is compiled (better-sqlite3 ships prebuilt binaries for every platform). On Apple Silicon the installer step needs Rosetta (`softwareupdate --install-rosetta`). The build is unsigned, so Windows SmartScreen asks for confirmation on first launch: click "Ulteriori informazioni" → "Esegui comunque".
 
 The database is `~/Library/Application Support/foodcost-app/foodcost.db` on macOS and `%APPDATA%\foodcost-app\foodcost.db` on Windows. Set `FOODCOST_DB=/path/to/file.db` to use another file. Backup and restore are under **Impostazioni**.
 

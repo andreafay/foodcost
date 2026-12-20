@@ -26,14 +26,20 @@ dmg:
 win:
   artifactName: FoodCost-${version}-win-${arch}.${ext}
   target:
-    # Portable zip. To also make an .exe installer, add "- target: nsis" (on Apple
-    # Silicon this needs Rosetta: electron-builder's NSIS tool is Intel-only).
+    # Installer (on Apple Silicon, building it needs Rosetta: the NSIS tool is Intel-only).
+    - target: nsis
+      arch: [x64]
+    # Portable zip: unzip and run Food Cost.exe.
     - target: zip
       arch: [x64]
 nsis:
-  artifactName: FoodCost-Setup-${version}-${arch}.exe
-  oneClick: false
+  artifactName: FoodCost-Setup-${version}.exe
+  # One click: no wizard, no admin rights; installs for the current user and opens the app.
+  oneClick: true
   perMachine: false
-  allowToChangeInstallationDirectory: true
-  createDesktopShortcut: true
+  runAfterFinish: true
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
   shortcutName: Food Cost
+  # Uninstalling keeps the database in %APPDATA%\foodcost-app.
+  deleteAppDataOnUninstall: false
